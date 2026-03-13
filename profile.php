@@ -4,7 +4,7 @@ if (!isset($_SESSION['user_id'])) {
   header('Location: login.php?return=profile.php');
   exit;
 }
-
+//profile section
 $page_title = 'My Profile - ' . $_SESSION['name'];
 include('includes/header.php'); 
 
