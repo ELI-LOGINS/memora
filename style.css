@@ -1,0 +1,155 @@
+:root {
+  --primary: #D4845A;
+  --background: #FDF8F3;
+  --dark: #1E1A17;
+  --accent: #F2C078;
+  --success: #6BAA75;
+  --success-light: #8BC992;
+}
+
+/* Success Theme Specificity */
+.success-theme .bg-cream { background-color: var(--background) !important; }
+.success-theme .text-primary { color: var(--primary) !important; }
+.success-theme .text-dark { color: var(--dark) !important; }
+
+/* Navbar Success */
+.success-theme .navbar-success {
+  background-color: var(--success) !important;
+  box-shadow: 0 2px 6px rgba(107, 170, 117, 0.3) !important;
+}
+.success-theme .navbar-success .navbar-brand,
+.success-theme .navbar-success .nav-link {
+  color: #fff !important;
+}
+.success-theme .navbar-success .nav-link:hover {
+  color: var(--accent) !important;
+}
+.success-theme .navbar-success .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Hero Success */
+.success-theme .hero {
+  background: linear-gradient(135deg, var(--success), var(--success-light)) !important;
+  padding: 100px 0;
+  color: #fff;
+}
+.success-theme .hero h1,
+.success-theme .hero p {
+  color: #fff !important;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* Button Overrides */
+.success-theme .btn-primary {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+.success-theme .btn-primary:hover {
+  background-color: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--dark) !important;
+}
+.success-theme .btn-outline-primary {
+  border-color: var(--primary) !important;
+  color: var(--primary) !important;
+}
+.success-theme .btn-outline-primary:hover {
+  background-color: var(--primary) !important;
+  border-color: var(--primary) !important;
+  color: #fff !important;
+}
+
+/* Existing Styles Enhanced */
+.success-theme .navbar {
+  box-shadow: 0 2px 6px rgba(30, 26, 23, 0.1);
+}
+.success-theme .navbar-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+}
+.success-theme .nav-link {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+.success-theme .btn-accent {
+  background-color: var(--accent);
+  color: var(--dark);
+  border-radius: 6px;
+}
+.success-theme .btn-accent:hover {
+  background-color: var(--primary);
+  color: #fff;
+}
+.success-theme .hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+.success-theme .hero p {
+  font-size: 1.2rem;
+}
+.success-theme .card.polaroid {
+  border-radius: 12px;
+  box-shadow: 0 6px 12px rgba(30, 26, 23, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background-color: #fff;
+}
+.success-theme .card.polaroid:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(30, 26, 23, 0.25);
+}
+.success-theme .card-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--dark);
+}
+.success-theme .card-text {
+  font-size: 0.95rem;
+  color: var(--dark);
+}
+.success-theme .fade-in {
+  animation: fadeIn 1s ease forwards;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.success-theme footer {
+  font-size: 0.9rem;
+}
+.success-theme footer a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive Enhancements */
+@media (max-width: 768px) {
+  .success-theme .hero {
+    padding: 60px 0 !important;
+    text-align: center;
+  }
+  .success-theme .hero .btn-lg {
+    margin-bottom: 1rem;
+    width: 100%;
+  }
+  .success-theme .navbar-brand {
+    font-size: 1.4rem;
+  }
+  .success-theme .col-md-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+  .success-theme .card.polaroid {
+    margin-bottom: 1.5rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .success-theme .container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+  .success-theme .hero h1 {
+    font-size: 2rem;
+  }
+}
