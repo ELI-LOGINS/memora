@@ -1,7 +1,7 @@
 <?php 
 session_start();
-if (!isset($_SESSION['user_id']) || $_SESSION['role'] != 'admin') {
-  header('Location: login.php');
+if (!isset($_SESSION['admin_id'])) {
+  header('Location: admin_login.php');
   exit;
 }
 
@@ -9,6 +9,34 @@ $page_title = 'Admin Dashboard - Memora';
 include('includes/header.php'); 
 
 include('includes/db.php');
+
+// Handle Admin CRUD
+if ($_POST['action'] ?? '') {
+  try {
+    if ($_POST['action'] == 'add_admin') {
+      $name = trim($_POST['name']);
+      $email = trim($_POST['email']);
+      $password = $_POST['password'];
+      $status = $_POST['status'];
+      
+      $hash = password_hash($password, PASSWORD_DEFAULT);
+      $stmt = $pdo->prepare("INSERT INTO admins (name, email, password_hash, status) VALUES (?, ?, ?, ?)");
+      $stmt->execute([$name, $email, $hash, $status]);
+      
+      $_SESSION['success'] = 'Admin created successfully!';
+      header('Location: admin.php#admin-mgmt');
+      exit;
+    }
+  } catch (PDOException $e) {
+    if ($e->getCode() == 23000) {
+      $_SESSION['error'] = 'Email already exists.';
+    } else {
+      $_SESSION['error'] = 'Operation failed.';
+    }
+    header('Location: admin.php');
+    exit;
+  }
+}
 
 // Platform stats
 $stats = [
@@ -214,27 +242,106 @@ $pending_events = $pdo->query("SELECT e.*, u.name as organizer FROM events e JOI
         <?php endif; ?>
       </div>
 
-      <!-- Settings Placeholder -->
-      <div class="card shadow-lg">
-        <div class="card-header border-0">
-          <h5 class="card-title mb-0 fw-bold">Platform Settings</h5>
+      <!-- NEW: Admin Management CRUD -->
+      <div class="card shadow-lg mb-5">
+        <div class="card-header border-0 d-flex justify-content-between align-items-center">
+          <h5 class="card-title mb-0 fw-bold">Admin Management</h5>
+          <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addAdminModal">+ Add Admin</button>
         </div>
         <div class="card-body">
-          <div class="row">
-            <div class="col-md-6">
-              <form>
-                <div class="mb-3">
-                  <label class="form-label">Max Upload Size</label>
-                  <input type="number" class="form-control" value="50">
-                </div>
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="email_verify">
-                  <label class="form-check-label" for="email_verify">Require email verification</label>
-                </div>
-              </form>
+          <?php 
+          $admins = $pdo->query("SELECT * FROM admins ORDER BY created_at DESC")->fetchAll();
+          if (empty($admins)): ?>
+            <div class="text-center py-5">
+              <i class="bi bi-person-plus fs-1 text-muted mb-3"></i>
+              <h6 class="text-muted">No admins found</h6>
+              <p class="text-muted">Add your first admin account above</p>
             </div>
+          <?php else: ?>
+            <div class="table-responsive">
+              <table class="table table-hover">
+                <thead class="table-dark">
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Last Login</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($admins as $admin): ?>
+                    <tr>
+                      <td><?php echo $admin['id']; ?></td>
+                      <td><strong><?php echo htmlspecialchars($admin['name']); ?></strong></td>
+                      <td><?php echo htmlspecialchars($admin['email']); ?></td>
+                      <td>
+                        <span class="badge bg-<?php echo $admin['status']=='active' ? 'success' : 'warning'; ?>">
+                          <?php echo ucfirst($admin['status']); ?>
+                        </span>
+                      </td>
+                      <td><?php echo $admin['last_login'] ? date('M j, g:i A', strtotime($admin['last_login'])) : 'Never'; ?></td>
+                      <td><?php echo date('M j', strtotime($admin['created_at'])); ?></td>
+                      <td>
+                        <div class="btn-group btn-group-sm" role="group">
+                          <button class="btn btn-outline-primary" onclick="editAdmin(<?php echo $admin['id']; ?>)">
+                            <i class="bi bi-pencil"></i>
+                          </button>
+                          <?php if ($admin['id'] > 1): ?>
+                            <button class="btn btn-outline-danger" onclick="deleteAdmin(<?php echo $admin['id']; ?>)">
+                              <i class="bi bi-trash"></i>
+                            </button>
+                          <?php endif; ?>
+                        </div>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
+        </div>
+      </div>
+
+      <!-- Add Admin Modal -->
+      <div class="modal fade" id="addAdminModal" tabindex="-1">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Add New Admin</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <form method="POST">
+              <div class="modal-body">
+                <input type="hidden" name="action" value="add_admin">
+                <div class="mb-3">
+                  <label class="form-label">Name</label>
+                  <input type="text" name="name" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Email</label>
+                  <input type="email" name="email" class="form-control" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Password</label>
+                  <input type="password" name="password" class="form-control" minlength="6" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label">Status</label>
+                  <select name="status" class="form-control">
+                    <option value="active">Active</option>
+                    <option value="suspended">Suspended</option>
+                  </select>
+                </div>
+              </div>
+              <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="submit" class="btn btn-primary">Create Admin</button>
+              </div>
+            </form>
           </div>
-          <button class="btn btn-primary mt-3">Save Settings</button>
         </div>
       </div>
     </main>

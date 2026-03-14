@@ -68,7 +68,8 @@ if ($_POST) {
           
           <div class="text-center">
             <p class="text-muted mb-0">Don't have an account? <a href="register.php">Sign up here</a></p>
-            <p>Test accounts: admin@memora.com / organizer@memora.com / john@memora.com (password: password)</p>
+            <p class="text-warning fw-bold mb-2">🔐 <a href="admin_login.php" class="text-decoration-none">Admin Login</a></p>
+            <p class="small">Test accounts: organizer@memora.com / john@memora.com (password: password)</p>
           </div>
         </div>
       </div>

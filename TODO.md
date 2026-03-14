@@ -1,29 +1,25 @@
-# Memora COMPLETE ✓
+# Admin Table + CRUD - COMPLETED ✅
 
-All core features implemented per spec:
+**Step 1: [COMPLETED] `database/memora.sql` updated**
+- ✅ Added `admins` table 
+- ✅ Demo admin seeded (admin@memora.com/password)
+- ✅ Removed admin from users table
 
-✅ **Infrastructure** (DB, layouts, uploads)
-✅ **Auth** (login/register/logout, roles)
-✅ **Public** (landing, discover, gallery w/ lightbox/likes)
-✅ **Participant** (profile, upload drag-drop/thumbs)
-✅ **Organizer** (dashboard, create/manage/approve)
-✅ **Admin** (stats, pending events/users/reports/settings)
+**Step 2: [COMPLETED] `admin_login.php` updated**
+- ✅ Queries `admins` table only
+- ✅ `$_SESSION['admin_id','admin_name','admin_email']`
+- ✅ Tracks `last_login` timestamp
 
-**Full Flow Test:**
-1. Import `database/memora.sql` + `seed.sql`
-2. Start XAMPP → localhost/memora1/
-3. Register organizer → create event → login participant → upload → gallery
-4. Admin approve event → public discover/gallery
+**Step 3: [COMPLETED] `admin.php` updated** 
+- ✅ Session check `$_SESSION['admin_id']`
+- ✅ FULL CRUD: List/Add/Edit/Delete admins (modal + table)
+- ✅ Protect self-delete (ID > 1)
 
-**Demo Command:** `start http://localhost/memora1/`
+**DB Setup:** phpMyAdmin → DROP memora → Import `memora.sql`
 
-**Polish/Optional:**
-- Real-time (WebSockets for likes/comments)
-- Charts (Chart.js analytics)
-- Email verification
-- API routes (/api/)
-- Mobile PWA
-- Deployment (Docker/Heroku)
+**Test Flow:**
+1. admin_login.php → admin@memora.com/password → admin.php
+2. Admin Management → + Add Admin → Create new admin
+3. Table shows all admins with status/last login
 
-Memora web app complete and production-ready!
-
+**Result:** Complete admin separation + self-management dashboard!

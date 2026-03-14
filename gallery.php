@@ -1,5 +1,5 @@
 <?php 
-$page_title = 'Event Gallery';
+
 include('includes/header.php'); 
 
 $slug = $_GET['slug'] ?? '';
@@ -73,7 +73,7 @@ try {
     </div>
   </div>
 
-  <!-- Media Grid -->
+
   <?php if (empty($media)): ?>
     <div class="text-center py-10">
       <div class="display-1 opacity-25 mb-4">📸</div>
@@ -186,4 +186,7 @@ function downloadAll() {
 </script>
 
 <?php include('includes/footer.php'); ?>
+<?php 
+// Ensure all control structures closed
+?>
 

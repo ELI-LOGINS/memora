@@ -103,14 +103,34 @@ CREATE TABLE notifications (
 );
 
 -- Demo Data (test accounts: password='password')
+-- Admin users now in separate `admins` table
+
 INSERT INTO users (name, email, password_hash, role) VALUES 
-('Admin User', 'admin@memora.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
 ('Event Organizer', 'organizer@memora.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'organizer'),
 ('John Doe', 'john@memora.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'participant');
+
+-- Admins table created below with seed data
 
 -- Sample approved event (ID 1=admin, 2=organizer, 3=participant)
 INSERT INTO events (organizer_id, name, slug, description, event_date, category, status, privacy) VALUES 
 (2, 'Summer Wedding 2024', 'summer-wedding-2024', 'Beautiful summer wedding memories shared by guests', '2024-08-15 14:00:00', 'Wedding', 'approved', 'public');
 
+-- NEW: Admins table (separate from users for admin management)
+CREATE TABLE admins (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  status ENUM('active','suspended') DEFAULT 'active',
+  avatar_url VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  last_login TIMESTAMP NULL
+);
+
+-- Demo admin (password='password')
+INSERT INTO admins (name, email, password_hash, status) VALUES 
+('Admin User', 'admin@memora.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'active');
+
 -- Ready for uploads/testing!
+
 

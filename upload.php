@@ -229,7 +229,7 @@ document.getElementById('uploadForm').addEventListener('submit', function() {
   background: linear-gradient(135deg, rgba(242,192,120,0.15) 0%, rgba(212,132,90,0.1) 100%);
   transform: scale(1.02);
 }
-.file-preview img, .file-preview video { border: 2px solid #eee; }
+.file-preview img, .file-preview video { border: 2px solid rgba(30, 26, 23, 0.15); }
 </style>
 
 <?php include('includes/footer.php'); ?>
